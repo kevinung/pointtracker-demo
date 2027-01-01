@@ -8,6 +8,10 @@ This is a demo of its first version. You can try every screen with made-up balan
 
 ## Try it
 
+**[Open the demo](https://kevinung.github.io/pointtracker-demo/)** in your browser. There's nothing to install or sign in to.
+
+## Run it yourself
+
 You need [Node.js](https://nodejs.org) 22.12 or newer.
 
 ```
