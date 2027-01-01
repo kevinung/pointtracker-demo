@@ -29,7 +29,9 @@ function decimal(text: string, digits: number): number | null {
   return whole.length > digits ? null : Number(whole) * 100 + Number((match[2] ?? "").padEnd(2, "0"));
 }
 
-const MAX_VALUE = 10_000;
+export const MAX_CENTS = 999_999_999;
+export const MAX_POINTS = 999_999_999;
+export const MAX_VALUE = 10_000;
 
 /** "$450" → 45000 */
 export const readMoney = (text: string) => decimal(text, 7);

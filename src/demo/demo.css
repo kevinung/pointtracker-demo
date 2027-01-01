@@ -1,0 +1,9 @@
+.sample{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:14px;color:#52606d}
+.foot{padding-top:20px;padding-bottom:32px}
+.dates{padding-top:20px}
+.dates .notice{margin:0;justify-content:flex-start}
+@media(max-width:820px){
+.top .in{padding-top:4px}
+.sample .wide{display:none}
+.dates{padding-top:16px}
+}

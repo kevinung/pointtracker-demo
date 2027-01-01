@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, daysBetween, localDay, niceDay } from "@/lib/dates";
+import { daysBetween, isDay, isToday, localDay, niceDay } from "@/lib/dates";
 import { cents, dollars, money, points, readMoney, readPoints, readValue, signedPoints } from "@/lib/format";
 
 describe("reading what people type", () => {
@@ -24,10 +24,17 @@ it("writes amounts", () => {
 });
 
 describe("dates", () => {
+  it("knows real dates", () => {
+    expect(["2026-12-31", "2028-02-29"].every(isDay)).toBe(true);
+    expect(["2026-02-30", "2026-13-01", "12/31/2026", "", null].some(isDay)).toBe(false);
+  });
   it("counts and writes days", () => {
     expect(daysBetween("2026-12-31", "2027-02-12")).toBe(43);
-    expect(addDays("2026-12-31", 43)).toBe("2027-02-12");
     expect(niceDay("2027-02-12")).toBe("Feb 12, 2027");
     expect(localDay(new Date(2026, 0, 5, 23, 59))).toBe("2026-01-05");
+  });
+  it("accepts the user's today from any time zone, and nothing further away", () => {
+    const now = new Date("2026-12-31T00:30:00Z");
+    expect([isToday("2026-12-30", now), isToday("2027-01-01", now), isToday("2027-01-02", now), isToday("nope", now)]).toEqual([true, true, false, false]);
   });
 });

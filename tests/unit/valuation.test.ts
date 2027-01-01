@@ -3,7 +3,7 @@ import { divide, evaluate, worthCents, type Check } from "@/lib/valuation";
 
 const check = (over: Partial<Check>): Check => ({ cashCents: 0, maxCashCents: null, dueCents: 0, points: 1, missedPoints: 0, value: 150, ...over });
 
-describe("worked examples", () => {
+describe("the plan's worked examples", () => {
   it("hotel night: 1.20 cents a point, $105 worse at 1.50", () => {
     expect(evaluate(check({ cashCents: 42000, points: 35000 }))).toMatchObject({ simpleValue: 120, netValue: 120, betterCents: -10500, verdict: "worse" });
   });

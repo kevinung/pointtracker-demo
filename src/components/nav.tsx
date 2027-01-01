@@ -1,8 +1,9 @@
-import { Link } from "@/router";
+import { Link, usePathname } from "@/router";
 
-const TABS = [["/", "Worth it?"], ["/balances", "Balances"], ["/history", "History"]] as const;
+const TABS = [["/", "Worth it?"], ["/balances", "Balances"], ["/convert", "Convert"], ["/buy", "Buy"], ["/history", "History"]] as const;
 
-export function Nav({ path }: { path: string }) {
+export function Nav() {
+  const path = usePathname();
   return (
     <nav className="nav" aria-label="Main">
       {TABS.map(([href, name]) => (

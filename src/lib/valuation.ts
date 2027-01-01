@@ -16,6 +16,8 @@ export type Check = {
   /** Points that paying cash would have earned. */
   missedPoints: number;
   value: number;
+  /** Points used here that were bought for it, and what buying cost. They count at that price, and the rest at the value. */
+  bought?: { points: number; cents: number } | null;
 };
 
 export type Result = {
@@ -27,6 +29,7 @@ export type Result = {
   missedCents: number;
   /** What paying cash and using points each really cost. */
   cashCostCents: number;
+  /** What the points used are worth, with any bought ones at the price paid. */
   pointsWorthCents: number;
   pointsCostCents: number;
   /** Value per point before and after counting the points not earned. Never below 0. */
@@ -45,11 +48,11 @@ export function divide(a: number, b: number): number {
 export const worthCents = (points: number, value: number) => divide(points * value, 100);
 
 export function evaluate(check: Check): Result {
-  const { cashCents, maxCashCents, dueCents, points, missedPoints, value } = check;
+  const { cashCents, maxCashCents, dueCents, points, missedPoints, value, bought } = check;
   const priceCents = maxCashCents === null ? cashCents : Math.min(cashCents, maxCashCents);
   const missedCents = worthCents(missedPoints, value);
   const cashCostCents = priceCents - missedCents;
-  const pointsWorthCents = worthCents(points, value);
+  const pointsWorthCents = bought ? worthCents(points - bought.points, value) + bought.cents : worthCents(points, value);
   const pointsCostCents = dueCents + pointsWorthCents;
   const betterCents = cashCostCents - pointsCostCents;
   const left = Math.max(0, cashCostCents - dueCents);
